@@ -20,6 +20,7 @@ interface Props {
 const { title, description = profile.description, noindex = false } = Astro.props;
 const pageTitle = title ? `${title} — ${profile.name}` : `${profile.name} — Mathematics, Physics, Quantum Information`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/og.png', Astro.site).href;
 
 const person = {
   '@context': 'https://schema.org',
@@ -34,7 +35,7 @@ const person = {
     { '@type': 'CollegeOrUniversity', name: 'St. Xavier’s College, Tribhuvan University' },
   ],
   knowsAbout: profile.interests,
-  sameAs: [profile.github, profile.linkedin].filter(Boolean),
+  sameAs: [profile.github, profile.linkedin, profile.orcid, profile.scholar, profile.researchgate].filter(Boolean),
 };
 ---
 
@@ -59,7 +60,12 @@ const person = {
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${profile.name}: ${profile.eyebrow}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
 
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
 

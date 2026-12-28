@@ -1,0 +1,23 @@
+---
+// The projects page. Built only once src/data/projects.ts has entries.
+import Base from '../../layouts/Base.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import { projects } from '../../data/projects';
+import { profile } from '../../data/profile';
+
+export function getStaticPaths() {
+  return projects.length > 0 ? [{ params: { index: undefined } }] : [];
+}
+---
+
+<Base title="Projects" description={`Research and code by ${profile.name}.`}>
+  <section class="page-head">
+    <h1>Projects</h1>
+    <p class="lede">Research and code, each with something you can open.</p>
+  </section>
+
+  <section class="section" aria-labelledby="all-projects">
+    <h2 id="all-projects">All projects</h2>
+    <ProjectList />
+  </section>
+</Base>

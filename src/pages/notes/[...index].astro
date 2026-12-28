@@ -1,0 +1,39 @@
+---
+// The notes index. Built only once at least one note is published.
+import Base from '../../layouts/Base.astro';
+import { getPublishedNotes, formatDate } from '../../lib/notes';
+import { profile } from '../../data/profile';
+
+export async function getStaticPaths() {
+  const notes = await getPublishedNotes();
+  return notes.length > 0 ? [{ params: { index: undefined } }] : [];
+}
+
+const notes = await getPublishedNotes();
+---
+
+<Base title="Notes" description={`Expository notes on mathematics and physics by ${profile.name}.`}>
+  <section class="page-head">
+    <h1>Notes</h1>
+    <p class="lede">Short expository notes on mathematics, physics, and quantum information.</p>
+  </section>
+
+  <section class="section" aria-labelledby="all-notes">
+    <h2 id="all-notes">All notes</h2>
+    <ol class="entries">
+      {
+        notes.map((n) => (
+          <li class="entry">
+            <div class="entry-head">
+              <h3>
+                <a href={`/notes/${n.id}/`}>{n.data.title}</a>
+              </h3>
+              <p class="entry-date">{formatDate(n.data.date)}</p>
+            </div>
+            <p class="entry-note">{n.data.summary}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</Base>

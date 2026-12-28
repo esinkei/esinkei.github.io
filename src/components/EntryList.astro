@@ -38,6 +38,11 @@ const { entries, maxDetails, plain = false, rail = false } = Astro.props;
               ))}
             </ul>
           )}
+          {e.coursework && e.coursework.length > 0 && (
+            <p class="entry-note">
+              <span class="muted">Selected coursework:</span> {e.coursework.join(' · ')}
+            </p>
+          )}
         </li>
       );
     })

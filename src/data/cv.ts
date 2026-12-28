@@ -6,6 +6,8 @@ export interface Entry {
   date?: string;
   location?: string;
   details?: string[];
+  // Shown as "Selected coursework: A · B · C". Leave out to hide.
+  coursework?: string[];
 }
 
 export const education: Entry[] = [
@@ -15,6 +17,8 @@ export const education: Entry[] = [
     date: 'Aug 2024 – May 2026',
     location: 'Fort Wayne, IN',
     details: ['GPA: 4.0'],
+    // Add key graduate courses to show them, e.g. ['Real Analysis', 'Numerical Analysis'].
+    coursework: [],
   },
   {
     title: 'St. Xavier’s College, Tribhuvan University',
@@ -33,10 +37,10 @@ export const experience: Entry[] = [
     details: [
       'Teach calculus-based AP Physics C: Mechanics across 5 daily 55-minute sections.',
       'Students achieved the #1 physics results in the Success Academy network on MCQ sequence assessments and practice tests.',
+      'Serve as an advisory teacher, mentoring an assigned group of students.',
       'Plan lessons and assessments, and use Do Nows, exit tickets, and assessment data to adjust instruction and reteach.',
       'Run a structured, high-expectations classroom through effective classroom management and clear, well-paced delivery of rigorous content.',
       'Co-teach and participate in grade team meetings; communicate regularly with families on student progress.',
-      'Serve as an advisory teacher, mentoring an assigned group of students.',
     ],
   },
   {

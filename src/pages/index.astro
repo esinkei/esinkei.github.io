@@ -8,6 +8,9 @@ import { profile } from '../data/profile';
 import { education, experience, awards } from '../data/cv';
 import { projects } from '../data/projects';
 import { hasCvPdf } from '../lib/cvPdf';
+import { getPublishedNotes, formatDate } from '../lib/notes';
+
+const notes = (await getPublishedNotes()).slice(0, 3);
 ---
 
 <Base>
@@ -110,6 +113,30 @@ import { hasCvPdf } from '../lib/cvPdf';
     )
   }
 
+  {
+    notes.length > 0 && (
+      <section class="section" aria-labelledby="notes">
+        <h2 id="notes">Notes</h2>
+        <div>
+          <ol class="entries">
+            {notes.map((n) => (
+              <li class="entry">
+                <div class="entry-head">
+                  <h3>
+                    <a href={`/notes/${n.id}/`}>{n.data.title}</a>
+                  </h3>
+                  <p class="entry-date">{formatDate(n.data.date)}</p>
+                </div>
+                <p class="entry-note">{n.data.summary}</p>
+              </li>
+            ))}
+          </ol>
+          <p class="more"><a href="/notes/">All notes →</a></p>
+        </div>
+      </section>
+    )
+  }
+
   <section class="section" aria-labelledby="publications">
     <h2 id="publications">Publications</h2>
     <PublicationList />
@@ -127,6 +154,14 @@ import { hasCvPdf } from '../lib/cvPdf';
         The best way to reach me is by email at
         <a href={`mailto:${profile.email}`}>{profile.email}</a>. I am based in {profile.location}.
       </p>
+      <p class="no-print">
+        <button class="btn btn-small" type="button" data-copy-text={profile.email}>Copy email</button>
+      </p>
     </div>
   </section>
 </Base>
+
+<script>
+  import { initCopyButtons } from '../lib/copy';
+  initCopyButtons();
+</script>

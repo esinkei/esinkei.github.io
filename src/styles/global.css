@@ -674,6 +674,7 @@ h1 {
   .site-footer,
   .skip-link,
   .no-print,
+  .bloch-gates,
   .more {
     display: none !important;
   }
@@ -869,6 +870,69 @@ ellipse.bloch-line {
   font-family: var(--mono);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
+}
+
+/* Gate buttons appear only when the script can run them. */
+.bloch-gates {
+  display: none;
+}
+
+.js .bloch-gates {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.bloch-gate {
+  min-width: 2.4rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.bloch-gate:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.bloch-gate:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.bloch-reset {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Notes ---------- */
+.note-body {
+  max-width: 42rem;
+}
+
+.note-body .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
 }
 
 /* ---------- Headline facts become cards ---------- */

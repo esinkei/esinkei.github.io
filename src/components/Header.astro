@@ -1,11 +1,18 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import { profile } from '../data/profile';
+import { projects } from '../data/projects';
+import { getPublishedNotes } from '../lib/notes';
 
+const hasNotes = (await getPublishedNotes()).length > 0;
+
+// Projects and Notes appear only once they have content.
 const links = [
   { href: '/', label: 'About' },
   { href: '/cv/', label: 'CV' },
   { href: '/publications/', label: 'Publications' },
+  ...(projects.length > 0 ? [{ href: '/projects/', label: 'Projects' }] : []),
+  ...(hasNotes ? [{ href: '/notes/', label: 'Notes' }] : []),
 ];
 const path = Astro.url.pathname;
 ---

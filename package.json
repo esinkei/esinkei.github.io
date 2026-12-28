@@ -6,12 +6,16 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "og": "node scripts/og-image.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.1",
     "@fontsource/inter": "^5.1.0",
     "@fontsource/stix-two-text": "^5.1.0",
-    "astro": "^5.0.0"
+    "astro": "^5.0.0",
+    "katex": "^0.19.4",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
   }
 }

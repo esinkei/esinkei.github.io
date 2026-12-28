@@ -3,10 +3,13 @@
 
 export const profile = {
   name: 'Sushil Khatri',
-  email: 'sushilkhatri45@gmail.com',
+  email: 'contact@sushilkhatri.com',
   location: 'New York, NY',
   github: 'https://github.com/esinkei',
   linkedin: '', // e.g. 'https://www.linkedin.com/in/your-handle'
+  orcid: '', // e.g. 'https://orcid.org/0000-0000-0000-0000'
+  scholar: '', // e.g. 'https://scholar.google.com/citations?user=XXXX'
+  researchgate: '', // e.g. 'https://www.researchgate.net/profile/Your-Name'
 
   // Path under public/. The download button appears once this file exists.
   cvPdf: '/cv/SushilKhatri_CV.pdf',
@@ -15,7 +18,7 @@ export const profile = {
   tagline:
     'Mathematician with a physics background, working toward research in quantum information and computation.',
   description:
-    'Sushil Khatri — MS Mathematics (Purdue University Fort Wayne, GPA 4.0) with a physics background. Interested in quantum computing, mathematical physics, and quantitative research.',
+    'Sushil Khatri — MS Mathematics (Purdue University Fort Wayne, GPA 4.0) with a physics background, working in mathematical modeling, computational physics, and statistical inference, with a focus on quantum information.',
 
   about: [
     'I hold an MS in Mathematics from Purdue University Fort Wayne (GPA 4.0) and a B.Sc. in Physics, with a minor in Mathematics and Statistics, from St. Xavier’s College, Tribhuvan University.',
@@ -44,7 +47,7 @@ export const profile = {
     },
     {
       title: 'Industry research',
-      text: 'Research-centered quantitative roles: quantitative research, fintech, and actuarial science.',
+      text: 'Quantitative research roles where mathematical modeling, computation, and statistical inference drive decisions.',
     },
   ],
 

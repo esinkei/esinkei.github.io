@@ -12,6 +12,9 @@ import { profile } from '../data/profile';
       <li><a href={`mailto:${profile.email}`}>Email</a></li>
       {profile.github && <li><a href={profile.github} rel="me noopener">GitHub</a></li>}
       {profile.linkedin && <li><a href={profile.linkedin} rel="me noopener">LinkedIn</a></li>}
+      {profile.scholar && <li><a href={profile.scholar} rel="me noopener">Google Scholar</a></li>}
+      {profile.orcid && <li><a href={profile.orcid} rel="me noopener">ORCID</a></li>}
+      {profile.researchgate && <li><a href={profile.researchgate} rel="me noopener">ResearchGate</a></li>}
     </ul>
   </div>
 </footer>
